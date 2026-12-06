@@ -1223,3 +1223,15 @@ __label__unknown 注册一个游戏账号和朋友玩
 __label__unknown 在游戏里建一个小号
 __label__unknown 帮我创建一个游戏角色
 __label__unknown 开个游戏小号
+__label__unknown 每个月存三千能提前退休吗
+__label__unknown 每月存两千什么时候能退休
+__label__unknown 一个月存五千够不够提前退休
+__label__unknown 查一查这个包裹的物流信息
+__label__unknown 帮我查一下包裹物流到哪了
+__label__unknown 快递物流信息在哪里查
+__label__unknown 今年结余还剩多少
+__label__unknown 去年结余是多少
+__label__unknown 我今年还剩多少结余
+__label__unknown 帮我给饭卡充值200元
+__label__unknown 往饭卡充500块
+__label__unknown 给校园卡充100元
