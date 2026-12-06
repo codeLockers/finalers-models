@@ -89,7 +89,7 @@ class ExportMixedIntentsTests(unittest.TestCase):
         records = [
             {
                 "text": "新建支付宝账户，再记录午饭30元，明早提醒我开会",
-                "intents": ["reminder", "asset_account_create", "bill"],
+                "intents": ["reminder", "asset_account_create", "transaction_create"],
                 "routing_label": "asset_account_create",
             },
             {
@@ -111,7 +111,7 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.assertEqual(
             self.output.read_text(encoding="utf-8").splitlines(),
             [
-                "__label__asset_account_create __label__bill __label__reminder "
+                "__label__asset_account_create __label__transaction_create __label__reminder "
                 + records[0]["text"],
                 "__label__asset_account_query __label__asset_account_delete "
                 + records[1]["text"],

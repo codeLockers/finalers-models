@@ -176,26 +176,26 @@ site-packages 内就地修复（原文件备份为 `*.orig`，重装 fasttext �
 标准 fastText 有监督格式：`__label__标签 文本`（多标签时一行写多个 `__label__`）。
 
 ```text
-__label__bill 今天吃早饭花了50元
+__label__transaction_create 今天吃早饭花了50元
 __label__asset_account_query 查询我的微信余额
 __label__asset_account_create 创建一个支付宝账户
 __label__unknown 明天会下雨吗
 ```
 
-仓库自带示例数据放在 `data/labeling/`，单意图语料按标签拆成 `<标签>_data.txt`，跨意图语料另存为多标签文件；资产账户的增删改查共用 `asset_account_data.txt`，由四个标签区分。`-i data/labeling` 会把目录里的 `*.txt` 按文件名排序合并后训练：
+仓库自带示例数据放在 `data/labeling/`，单意图语料按主题合并为文件（如 `asset_account_data.txt`、`transaction_data.txt`），再由行内标签区分具体意图，跨意图语料另存为多标签文件；资产账户的增删改查共用 `asset_account_data.txt`，由四个标签区分，流水记录共用 `transaction_data.txt`，由 `transaction_create` / `transaction_list` / `unknown` 区分。`-i data/labeling` 会把目录里的 `*.txt` 按文件名排序合并后训练：
 
 | 文件 | 标签 | 含义 | 条数 |
 | --- | --- | --- | --- |
 | `asset_account_data.txt` | `__label__asset_account_create` / `_query` / `_update` / `_delete` | 记账本资产/负债账户的创建、查询、更新和删除（含归档、隐藏、恢复） | 710 |
-| `bill_data.txt` | `__label__bill` | 记录已经发生的收入、支出、退款、报销和还款等账单 | 751 |
+| `transaction_data.txt` | `__label__transaction_create` / `_list` / `__label__unknown` | 明确新增单笔流水的样本（含“品类+金额”简写）；按周期汇总/统计的标为 `transaction_list`，无金额的已付陈述标为 `unknown` | 751 |
 | `unknown_data.txt` | `__label__unknown` | 尚未覆盖到专门类别的兜底意图 | 1225 |
 | `reminder_data.txt` | `__label__reminder` | 创建、查询、修改和取消提醒 | 476 |
 | `todo_data.txt` | `__label__todo` | 创建、查询、修改和管理待办事项 | 447 |
-| `mixed_intents_data.txt` | 四个 `asset_account_*` 标签与 `bill` / `reminder` / `todo` 的多标签组合 | 同一句包含多个不同意图 | 81 |
+| `mixed_intents_data.txt` | 四个 `asset_account_*` 标签与 `transaction_create` / `reminder` / `todo` 的多标签组合 | 同一句包含多个不同意图 | 81 |
 
-五个分类语料文件合计 **3609 行**（账户文件内另有 6 条同属账户 CRUD 的多标签组合，已包含在内），加上 81 条混合语料后，默认目录读取 **3690 行、8 个标签**。各标签出现次数分别为 `asset_account_create` 169、`asset_account_query` 261、`asset_account_update` 229、`asset_account_delete` 103、`bill` 771、`unknown` 1225、`reminder` 539、`todo` 502；混合行中的标签会分别计数。旧的宽泛 `accounting` 文件已拆除，当前训练数据生成四个账户 CRUD 标签和 `bill` 一个账单标签，共五个记账相关标签。
+五个分类语料文件合计 **3609 行**（账户文件内另有 6 条同属账户 CRUD 的多标签组合，已包含在内），加上 81 条混合语料后，默认目录读取 **3690 行、9 个标签**。各标签出现次数分别为 `asset_account_create` 169、`asset_account_query` 261、`asset_account_update` 229、`asset_account_delete` 103、`transaction_create` 735、`transaction_list` 23、`unknown` 1238、`reminder` 539、`todo` 502；混合行中的标签会分别计数。旧的宽泛 `accounting` 文件已拆除，当前训练数据生成四个账户 CRUD 标签和 `transaction_create` / `transaction_list` 两个流水标签，共六个记账相关标签；`unknown` 里含 13 条来自 `transaction_data.txt` 的无金额已付陈述。
 
-`asset_account_data.txt` 覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金和投资等账户，并按 `asset_account_create`（创建）、`asset_account_query`（查询）、`asset_account_update`（更新余额/名称/备注/类型/默认标记/恢复）、`asset_account_delete`（删除/移除/归档/隐藏）四个标签拆分；`bill_data.txt` 覆盖早餐、餐饮、交通、购物、住房、水电、医疗、教育、宠物、娱乐、收入、退款、报销、还款、中文数字金额和多笔记录。比如“今天吃早饭花了50元”属于 `bill`，“创建一个支付宝账户”属于 `asset_account_create`，“查询微信余额”属于 `asset_account_query`。
+`asset_account_data.txt` 覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金和投资等账户，并按 `asset_account_create`（创建）、`asset_account_query`（查询）、`asset_account_update`（更新余额/名称/备注/类型/默认标记/恢复）、`asset_account_delete`（删除/移除/归档/隐藏）四个标签拆分；`transaction_data.txt` 覆盖早餐、餐饮、交通、购物、住房、水电、医疗、教育、宠物、娱乐、收入、退款、报销、还款、中文数字金额和多笔记录。比如“今天吃早饭花了50元”属于 `transaction_create`，“这个月外卖一共四百三”属于 `transaction_list`，“物业费交过了”属于 `unknown`，“创建一个支付宝账户”属于 `asset_account_create`，“查询微信余额”属于 `asset_account_query`。
 
 跨意图多操作预备语料另存于 [`data/annotations/mixed_intents.jsonl`](data/annotations/mixed_intents.jsonl)，目前 **81 条**，通过独立命令导出全部意图标签，默认生成 `data/labeling/mixed_intents_data.txt`：
 
@@ -205,15 +205,15 @@ make export-mixed-intents
 make export-mixed-intents MIXED_INPUT=data/annotations/mixed_intents.jsonl MIXED_OUTPUT=/tmp/mixed_intents.txt
 ```
 
-导出只使用 Python 标准库，不加载 fastText，也不触发训练；JSONL 是标注源数据，81 条源样本对应 81 行导出，不重复计入语料数量。导出顺序为 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`bill`、`reminder`、`todo`；脚本仍兼容旧输入中的 `accounting` 和 `asset_account` 标签，但当前源数据不再生成它们。格式、输出示例和校验规则见 [`data/annotations/README.md`](data/annotations/README.md)。
+导出只使用 Python 标准库，不加载 fastText，也不触发训练；JSONL 是标注源数据，81 条源样本对应 81 行导出，不重复计入语料数量。导出顺序为 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder`、`todo`；脚本仍兼容旧输入中的 `accounting` 和 `asset_account` 标签，但当前源数据不再生成它们。格式、输出示例和校验规则见 [`data/annotations/README.md`](data/annotations/README.md)。
 
-另外带一份**独立留出测试集** `data/probe/`（当前 **1032 条** = asset_account 248 / bill 172 / unknown 376 / reminder 108 / todo 84 / 混合多标签 44；账户文件内为 create 57 / query 69 / update 83 / delete 45）。它为 `data/labeling/` 当前加载的每个 `.txt` 训练文件提供对应测试文件，刻意与训练集**零重叠**，用来量「换说法的泛化」：
+另外带一份**独立留出测试集** `data/probe/`（当前 **1032 条** = asset_account 248 / transaction 172 / unknown 376 / reminder 108 / todo 84 / 混合多标签 44；账户文件内为 create 57 / query 69 / update 83 / delete 45，流水文件内为 transaction_create 167 / transaction_list 5）。它为 `data/labeling/` 当前加载的每个 `.txt` 训练文件提供对应测试文件，刻意与训练集**零重叠**，用来量「换说法的泛化」：
 
 ```bash
 python3 scripts/fasttext_training_script.py -i data/labeling -t data/probe -o /tmp/m.bin --loss ova
 ```
 
-`-t/--test`、`--valid`、`--predict-file` 都支持目录；只挑一个类别时可直接指定 `-t data/probe/asset_account_data.txt` 或 `-t data/probe/bill_data.txt`。提醒和待办留出集也继续按同一命名约定加载。
+`-t/--test`、`--valid`、`--predict-file` 都支持目录；只挑一个类别时可直接指定 `-t data/probe/asset_account_data.txt` 或 `-t data/probe/transaction_data.txt`。提醒和待办留出集也继续按同一命名约定加载。
 
 ### 按标签拆分数据
 
@@ -224,7 +224,7 @@ python3 scripts/fasttext_training_script.py -i /path/to/full.txt --split-by-labe
 # 等价写法：make split-data SRC=/path/to/full.txt LABEL_DIR=data/labeling
 ```
 
-输出 `data/labeling/<标签>_data.txt`，每行原样保留 `__label__` 前缀；目录里其它 `*.txt` 也会被 `-i` 一起读入。发现历史残留文件时脚本会直接报错中止，不会写入半份结果。
+输出 `data/labeling/<标签>_data.txt`（`transaction_data.txt` 内的多个标签会拆到各自文件），每行原样保留 `__label__` 前缀；目录里其它 `*.txt` 也会被 `-i` 一起读入。发现历史残留文件时脚本会直接报错中止，不会写入半份结果。
 
 **历史 v4（2026-10-27）**恢复资产账户相关样本：微信/支付宝/银行卡余额查询、账户创建、余额/额度修改、账户列表、
 改名和归档等均属于 `accounting`。同时修正了旧数据中 21 条余额/额度/账户查询负例。
@@ -560,7 +560,7 @@ python3 scripts/fasttext_training_script.py -m models/intent.bin -o models/inten
 原因：中文不分词时整句只是一个 token，判别信息全在字符 n-gram 里；`--min-n 3` 会丢掉「花」「元」
 「块」这类**单字/双字线索**，正类样本又少，模型容易退化成「全判 unknown」。所以脚本默认改成了
 `--min-n 1 --max-n 3`（要恢复旧行为就显式传 `--min-n 3 --max-n 6`）。
-注意 v1 的 60 条历史数据里旧标签 `accounting` 只有 12 条，任何指标都波动很大；当前语料已拆为四个 `asset_account_*` CRUD 标签和 `bill`，见 §2 数据格式。
+注意 v1 的 60 条历史数据里旧标签 `accounting` 只有 12 条，任何指标都波动很大；当前语料已拆为四个 `asset_account_*` CRUD 标签和 `transaction_create` / `transaction_list`，见 §2 数据格式。
 
 #### 数据量：每类要多少条（实测）
 
@@ -682,7 +682,7 @@ v4 在原来 1842 条训练数据上的历史结果为 **499/499**，本轮新�
   或管道给下游。以下仅展示输出结构与数值格式：
 
   ```json
-  {"text": "打车花了25", "predictions": [{"label": "bill", "prob": 0.9512649178504944}], "true_labels": ["bill"], "hit": true}
+  {"text": "打车花了25", "predictions": [{"label": "transaction_create", "prob": 0.9512649178504944}], "true_labels": ["transaction_create"], "hit": true}
   {"text": "提醒我明天交电费", "predictions": [{"label": "reminder", "prob": 0.9632157683372498}], "true_labels": ["reminder"], "hit": true}
   ```
 
@@ -717,14 +717,14 @@ requirements.txt                   依赖
 README.md                          本文件
 data/needle/chinese_tool_cases.json  Needle 中文工具调用人工用例（27 条）
 data/labeling/asset_account_data.txt  示例数据-资产/负债账户增删改查类（四个 `__label__asset_account_*` 标签，710 条）
-data/labeling/bill_data.txt           示例数据-已发生账单记录类（`__label__bill` 751 条）
+data/labeling/transaction_data.txt     示例数据-已发生账单流水类（`transaction_create` 715 / `transaction_list` 23 / `unknown` 13，共 751 条）
 data/labeling/unknown_data.txt     示例数据-未知类（`__label__unknown` 1225 条）
 data/labeling/reminder_data.txt    示例数据-提醒类（`__label__reminder` 476 条）
 data/labeling/todo_data.txt        示例数据-待办类（`__label__todo` 447 条）
 data/annotations/mixed_intents.jsonl  跨意图多操作标注源数据（81 条，本文件不直接传给训练脚本）
 data/labeling/mixed_intents_data.txt  上述 JSONL 的多标签导出（81 行，默认目录训练会加载）
 data/probe/asset_account_data.txt  资产/负债账户独立留出测试集（248 条，与训练集零重叠）
-data/probe/bill_data.txt           已发生账单记录独立留出测试集（172 条，与训练集零重叠）
+data/probe/transaction_data.txt     已发生账单流水独立留出测试集（`transaction_create` 167 / `transaction_list` 5，共 172 条，与训练集零重叠）
 data/probe/unknown_data.txt        独立留出测试集-未知类（376 条，与训练集零重叠）
 data/probe/reminder_data.txt       提醒类独立留出测试集（108 条，与训练集零重叠）
 data/probe/todo_data.txt           待办类独立留出测试集（84 条，与训练集零重叠）

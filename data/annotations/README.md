@@ -9,7 +9,7 @@ JSONL 是标注源数据；默认导出到 [`../labeling/mixed_intents_data.txt`
 使用 UTF-8 JSONL，每行一个完整 JSON 对象：
 
 ```json
-{"text":"今天吃早饭花了50元，明早提醒我带饭盒","intents":["bill","reminder"],"routing_label":"bill"}
+{"text":"今天吃早饭花了50元，明早提醒我带饭盒","intents":["transaction_create","reminder"],"routing_label":"transaction_create"}
 ```
 
 | 字段 | 类型 | 约定 |
@@ -18,20 +18,20 @@ JSONL 是标注源数据；默认导出到 [`../labeling/mixed_intents_data.txt`
 | `intents` | 字符串数组 | 完整意图标注，至少包含两个不同类别；每个标签只写一次 |
 | `routing_label` | 字符串或 `null` | 暂存的单路由提示；非空值必须属于 `intents`，不代表全部意图 |
 
-支持的类别是 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`（记账本资产/负债账户的增删改查和管理）、`bill`（已发生的收支账单记录）、`reminder` 和 `todo`。数组按上述顺序保存，顺序不表示用户操作顺序；脚本仍兼容旧输入中的 `accounting` 和 `asset_account` 标签。
+支持的类别是 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`（记账本资产/负债账户的增删改查和管理）、`transaction_create`（明确新增单笔流水）、`transaction_list`（按周期汇总/统计流水）、`reminder` 和 `todo`。数组按上述顺序保存，顺序不表示用户操作顺序；脚本仍兼容旧输入中的 `accounting` 和 `asset_account` 标签。
 
-“创建账户”标 `asset_account_create`，“查询余额/账户列表”标 `asset_account_query`，“更新余额、改名、改备注、恢复账户”标 `asset_account_update`，“删除、移除、归档、隐藏账户”标 `asset_account_delete`；“早餐花了50元、工资到账8000元、补记停车费”等已发生收支记录标 `bill`。只有同一句包含两个独立请求时才同时标两个类别；同一句出现多个账户 CRUD 动作时也分别保留对应标签。
+“创建账户”标 `asset_account_create`，“查询余额/账户列表”标 `asset_account_query`，“更新余额、改名、改备注、恢复账户”标 `asset_account_update`，“删除、移除、归档、隐藏账户”标 `asset_account_delete`；“早餐花了50元、工资到账8000元、补记停车费”等明确新增单笔流水标 `transaction_create`，“这个月外卖一共四百三”等周期汇总标 `transaction_list`。只有同一句包含两个独立请求时才同时标两个类别；同一句出现多个账户 CRUD 动作时也分别保留对应标签。
 
 ## 标注边界
 
-- “记录午饭30元，并提醒我明天开会”包含 `bill`、`reminder`。
+- “记录午饭30元，并提醒我明天开会”包含 `transaction_create`、`reminder`。
 - “在账本新建支付宝账户，再提醒我核对余额”包含 `asset_account_create`、`reminder`。
-- “新建现金账户，同时记录晚饭支出”包含 `asset_account_create`、`bill`。
-- “新建中行账户；归档旧旅行卡；记录买书42元”包含 `asset_account_create`、`asset_account_delete`、`bill`。
+- “新建现金账户，同时记录晚饭支出”包含 `asset_account_create`、`transaction_create`。
+- “新建中行账户；归档旧旅行卡；记录买书42元”包含 `asset_account_create`、`asset_account_delete`、`transaction_create`。
 - “把创建支付宝账户加入待办”只有 `todo`；“提醒我明天记账”只有 `reminder`，这类单意图句不放入本文件。
-- 咨询账单统计、支付状态或如何操作软件，不自动标为 `bill`；咨询如何创建资产账户也不自动标为 `asset_account_create`。
+- 咨询账单统计、支付状态或如何操作软件，不自动标为 `transaction_create` / `transaction_list`；咨询如何创建资产账户也不自动标为 `asset_account_create`。
 
-`routing_label` 只做暂存的分流提示：账单句使用 `bill`，账户操作句使用对应的 `asset_account_*` 标签；仅有 `reminder + todo` 时可为 `null`。它不决定导出的标签，`null` 也不表示 unknown。
+`routing_label` 只做暂存的分流提示：流水记录句使用 `transaction_create`，账户操作句使用对应的 `asset_account_*` 标签；仅有 `reminder + todo` 时可为 `null`。它不决定导出的标签，`null` 也不表示 unknown。
 
 ## 导出多标签 fastText 文本
 
@@ -42,12 +42,12 @@ make export-mixed-intents
 python3 scripts/export_mixed_intents.py --input data/annotations/mixed_intents.jsonl --output /tmp/mixed_intents.txt
 ```
 
-脚本仅使用 Python 标准库。每条原句只输出一次，保留 `intents` 的全部标签，并按 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`bill`、`reminder`、`todo` 排序：
+脚本仅使用 Python 标准库。每条原句只输出一次，保留 `intents` 的全部标签，并按 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder`、`todo` 排序：
 
 ```text
-__label__bill __label__reminder 今天吃早饭花了50元，明早提醒我带饭盒
+__label__transaction_create __label__reminder 今天吃早饭花了50元，明早提醒我带饭盒
 __label__asset_account_create __label__reminder 在账本新建支付宝账户，再提醒我核对余额
-__label__asset_account_create __label__asset_account_delete __label__bill 新建中行账户；归档旧旅行卡；记录买书42元
+__label__asset_account_create __label__asset_account_delete __label__transaction_create 新建中行账户；归档旧旅行卡；记录买书42元
 ```
 
 导出前会校验字段、标签、重复文本、控制字符和 fastText 标签注入；全部记录成功后才原子替换输出文件。默认训练目录目前包含 81 行混合语料；JSONL 与导出文本不重复计数。
