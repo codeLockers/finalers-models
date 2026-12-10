@@ -87,3 +87,8 @@
 {"text":"记录晚饭支出38元，再把核对账单加入周末待办","intents":["transaction_create","todo_create"],"routing_label":"transaction_create"}
 {"text":"记录早餐支出12元，再把整理发票加入周末待办","intents":["transaction_create","todo_create"],"routing_label":"transaction_create"}
 {"text":"记录打车支出25元，再把报销凭证加入周末待办","intents":["transaction_create","todo_create"],"routing_label":"transaction_create"}
+{"text":"把运动提醒改到八点，并把准备水杯加入健康清单","intents":["reminder_list","todo_create"],"routing_label":"reminder_list"}
+{"text":"把吃药提醒改到晚上八点，并把准备病历加入健康清单","intents":["reminder_list","todo_create"],"routing_label":"reminder_list"}
+{"text":"查一下支付宝账户余额，顺便取消周末的喝水提醒","intents":["asset_account_query","reminder_list"],"routing_label":"asset_account_query"}
+{"text":"记录退款到账120元，恢复周四提交申请提醒，并把核对回执加入任务","intents":["transaction_create","reminder_list","todo_create"],"routing_label":"transaction_create"}
+{"text":"删除重复的支付宝账户，并补记昨晚的咖啡支出28元","intents":["asset_account_delete","transaction_create"],"routing_label":"transaction_create"}

@@ -506,3 +506,8 @@ __label__todo_create 给旅行任务添加订票子任务，并把收拾行李�
 __label__todo_create 给学习清单增加复习第四章和完成练习两项
 __label__todo_create 给学习清单添加背单词和做阅读两项
 __label__todo_create 往学习清单增加复习第二章和做习题两项
+__label__todo_list 将买笔和买本两项合并成文具准备，再保留退换货任务
+__label__todo_list 将买书和买笔两项合并成阅读准备，再保留归还书籍任务
+__label__todo_list 把买票和订酒店两项合并成出行准备，再保留退票任务
+__label__todo_create 将准备演讲稿和制作PPT分别设为工作任务
+__label__todo_create 将准备发言材料和制作演示文稿分别设为工作任务

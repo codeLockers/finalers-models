@@ -1273,3 +1273,7 @@ __label__unknown 这个月和上月比多花了几百
 __label__unknown 记一下朋友的生日
 __label__unknown 记一下父母的生日
 __label__unknown 记一下同事的生日
+__label__unknown 帮我整理一份出门用品清单
+__label__unknown 帮我整理一份出差物品清单
+__label__unknown 帮我整理一份旅行物品清单
+__label__unknown 帮我整理一份搬家物品清单

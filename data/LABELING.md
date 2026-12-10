@@ -8,20 +8,20 @@
 
 | 文件 | 用途 | 规模 |
 | --- | --- | --- |
-| `labeling/*.txt` | 训练 + 调参（`-i data/labeling` 合并读取） | **3921 行**：`asset_account_data.txt` 725 / `transaction_data.txt` 833 / `unknown_data.txt` 1288 / `reminder_data.txt` 491 / `todo_data.txt` 508 / `mixed_intents_data.txt` 89 |
+| `labeling/*.txt` | 训练 + 调参（`-i data/labeling` 合并读取） | **3958 行**：`asset_account_data.txt` 741 / `transaction_data.txt` 840 / `unknown_data.txt` 1292 / `reminder_data.txt` 491 / `todo_data.txt` 513 / `mixed_intents_data.txt` 94 |
 | `probe/*.txt` | 独立留出测试集（`-t data/probe` 合并读取） | **1040 行**：`asset_account_data.txt` 248 / `transaction_data.txt` 180 / `unknown_data.txt` 376 / `reminder_data.txt` 108 / `todo_data.txt` 84 / `mixed_intents_data.txt` 44 |
 
-`asset_account_data.txt` 的单标签样本按增删改查拆成四个标签：`asset_account_create`（创建账户、登记初始余额/额度/尾号/备注）164 条、`asset_account_query`（余额/额度/欠款/净资产/账户列表/账户详情查询）252 条、`asset_account_update`（修改余额、额度、名称、备注、类型、币种、默认标记、恢复启用）220 条、`asset_account_delete`（删除、移除、归档、隐藏）95 条；另有 6 条同时包含两个账户 CRUD 动作的多标签组合句。覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金、投资等账户。
+`asset_account_data.txt` 的单标签样本按增删改查拆成四个标签：`asset_account_create`（创建账户、登记初始余额/额度/尾号/备注）164 条、`asset_account_query`（余额/额度/欠款/净资产/账户列表/账户详情查询）255 条、`asset_account_update`（修改余额、额度、名称、备注、类型、币种、默认标记、恢复启用）230 条、`asset_account_delete`（删除、移除、归档、隐藏）98 条；另有 6 条同时包含两个账户 CRUD 动作的多标签组合句。覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金、投资等账户。
 
 `transaction_data.txt` 的单标签样本覆盖早餐、餐饮、交通、购物、住房、水电、医疗、教育、宠物、娱乐、收入、退款、报销、还款和补记账单，支持中文数字、角/毛、小数、极简口语、多笔记录和不同时间表达。明确新增单笔流水（含“外卖45”这类品类+金额简写，以及“记一笔/补记/补录/登记”等记录指令）标 `transaction_create`；支付渠道前缀（“微信支付”“支付宝支付”“微信资产账户支付”“银行卡支付”“现金支付”等）+ 品类 + 金额的已发生消费陈述同样标 `transaction_create`，如“微信支付晚饭35.7”“微信资产账户支付35.7，晚饭”；“这个月外卖一共四百三”“上个月总收入15000元”这类按周期汇总/统计的句子标 `transaction_list`；“物业费交过了”“水费交了”这类已发生但没有金额的陈述标 `unknown`。例：“今天吃早饭花了50元” → `transaction_create`，“这周咖啡一共花了96元” → `transaction_list`。
 
 `unknown_data.txt` 仍保留收支统计、账单明细/支付状态查询、实际支付/转账/充值/还款动作、方法咨询、算数和其它未覆盖请求；另有 13 条无金额的已付陈述留在 `transaction_data.txt` 中标为 `unknown`。咨询“如何创建资产账户”不等于立即执行账户创建；费用余额也不等于资产账户余额。
 
-当前目录读取 `*.txt`，五份分类语料和一份混合语料会自动加载，共十一类标签：`asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`unknown`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list`。分类语料行共 **3832**（其中账户文件含 6 条 CRUD 多标签组合），混合行 **89**；混合行中的标签计数为 `asset_account_create` 9、`asset_account_query` 9、`asset_account_update` 20、`asset_account_delete` 8、`transaction_create` 23、`reminder_create` 52、`reminder_list` 16、`todo_create` 50、`todo_list` 13。
+当前目录读取 `*.txt`，五份分类语料和一份混合语料会自动加载，共十一类标签：`asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`unknown`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list`。分类语料行共 **3864**（其中账户文件含 6 条 CRUD 多标签组合），混合行 **94**；混合行中的标签计数为 `asset_account_create` 9、`asset_account_query` 10、`asset_account_update` 20、`asset_account_delete` 9、`transaction_create` 25、`reminder_create` 52、`reminder_list` 20、`todo_create` 53、`todo_list` 13。
 
 `data/probe/` 与训练文本规范化后零重叠，共 **1040 行**；其中单标签 996 行，跨意图 44 行；账户留出集内为 create 57 / query 69 / update 83 / delete 45。新增数据后应先运行格式、重复和跨集合重叠检查，再进行训练或评估。
 
-跨意图标注源数据位于 [`annotations/mixed_intents.jsonl`](annotations/mixed_intents.jsonl)，共 **89 条**；运行 `make export-mixed-intents` 默认导出到 [`labeling/mixed_intents_data.txt`](labeling/mixed_intents_data.txt)。导出脚本按 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list` 的固定顺序写出全部标签。
+跨意图标注源数据位于 [`annotations/mixed_intents.jsonl`](annotations/mixed_intents.jsonl)，共 **94 条**；运行 `make export-mixed-intents` 默认导出到 [`labeling/mixed_intents_data.txt`](labeling/mixed_intents_data.txt)。导出脚本按 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list` 的固定顺序写出全部标签。
 
 ### 当前十类标注边界
 
