@@ -1241,3 +1241,16 @@ __label__unknown 300欧元换算成人民币是多少
 __label__unknown 100美元换成人民币再换算300欧元
 __label__unknown 500美元换成欧元是多少
 __label__unknown 200美元能换多少人民币
+__label__unknown 这个月比上个月多花了两百
+__label__unknown 这周比上周多花了多少
+__label__unknown 今年比去年多花了一万
+__label__unknown 上个月比这个月少花了几百
+__label__unknown 今天晚上写完周报
+__label__unknown 明天上午完成方案
+__label__unknown 周末整理完房间
+__label__unknown 今晚加班到九点
+__label__unknown 明天下午去银行办事
+__label__unknown 今晚完成报告
+__label__unknown 明天完成项目报告
+__label__unknown 晚上把报告写完
+__label__unknown 明天上午完成总结报告
