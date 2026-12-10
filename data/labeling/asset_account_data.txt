@@ -719,3 +719,7 @@ __label__asset_account_update 把京东钱包账户名称改为线上钱包
 __label__asset_account_update 给现金备用金添加“家庭应急”备注
 __label__asset_account_update 给孩子零花钱账户添加“每月使用”备注
 __label__asset_account_update 给现金备用金账户添加“家庭应急”备注，给孩子零花钱账户添加“每月使用”备注
+__label__asset_account_create 在账本中录入招商银行借记卡账户
+__label__asset_account_create 录入一张民生银行储蓄卡账户
+__label__asset_account_create 在账本里登记浦发银行借记卡
+__label__asset_account_create 新建一张民生银行借记卡账户
