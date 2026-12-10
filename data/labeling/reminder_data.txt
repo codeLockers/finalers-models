@@ -489,3 +489,8 @@ __label__reminder_list 给预约提醒补上联系人电话
 __label__reminder_list 给体检提醒补上医院名称
 __label__reminder_list 查看下周的提醒安排
 __label__reminder_list 查一下周末的提醒安排
+__label__reminder_list 帮我把提醒改到明天早上九点
+__label__reminder_list 帮我把这个提醒改到明早七点
+__label__reminder_list 帮我把提醒改成明早八点半
+__label__reminder_list 帮我把提醒时间改到明天上午
+__label__reminder_list 帮我把提醒改到周五下午
