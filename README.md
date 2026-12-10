@@ -187,15 +187,15 @@ __label__unknown 明天会下雨吗
 | 文件 | 标签 | 含义 | 条数 |
 | --- | --- | --- | --- |
 | `asset_account_data.txt` | `__label__asset_account_create` / `_query` / `_update` / `_delete` | 记账本资产/负债账户的创建、查询、更新和删除（含归档、隐藏、恢复） | 710 |
-| `transaction_data.txt` | `__label__transaction_create` / `_list` / `__label__unknown` | 明确新增单笔流水的样本（含“品类+金额”简写）；按周期汇总/统计的标为 `transaction_list`，无金额的已付陈述标为 `unknown` | 762 |
-| `unknown_data.txt` | `__label__unknown` | 尚未覆盖到专门类别的兜底意图 | 1237 |
+| `transaction_data.txt` | `__label__transaction_create` / `_list` / `__label__unknown` | 明确新增单笔流水的样本（含“品类+金额”简写、支付渠道前缀“微信支付晚饭35.7”）；按周期汇总/统计的标为 `transaction_list`，无金额的已付陈述标为 `unknown` | 820 |
+| `unknown_data.txt` | `__label__unknown` | 尚未覆盖到专门类别的兜底意图 | 1243 |
 | `reminder_data.txt` | `__label__reminder` | 创建、查询、修改和取消提醒 | 476 |
-| `todo_data.txt` | `__label__todo` | 创建、查询、修改和管理待办事项 | 452 |
-| `mixed_intents_data.txt` | 四个 `asset_account_*` 标签与 `transaction_create` / `reminder` / `todo` 的多标签组合 | 同一句包含多个不同意图 | 81 |
+| `todo_data.txt` | `__label__todo_create` / `_list` | 明确创建待办事项（含清单/分组、子任务）标 `todo_create`；查询、更新、完成、删除和整理等非创建操作标 `todo_list` | 452 |
+| `mixed_intents_data.txt` | 四个 `asset_account_*` 标签与 `transaction_create` / `reminder` / `todo_create` / `todo_list` 的多标签组合 | 同一句包含多个不同意图 | 81 |
 
-五个分类语料文件合计 **3637 行**（账户文件内另有 6 条同属账户 CRUD 的多标签组合，已包含在内），加上 81 条混合语料后，默认目录读取 **3718 行、9 个标签**。各标签出现次数分别为 `asset_account_create` 169、`asset_account_query` 261、`asset_account_update` 229、`asset_account_delete` 103、`transaction_create` 735、`transaction_list` 34、`unknown` 1250、`reminder` 539、`todo` 507；混合行中的标签会分别计数。旧的宽泛 `accounting` 文件已拆除，当前训练数据生成四个账户 CRUD 标签和 `transaction_create` / `transaction_list` 两个流水标签，共六个记账相关标签；`unknown` 里含 13 条来自 `transaction_data.txt` 的无金额已付陈述。
+五个分类语料文件合计 **3701 行**（账户文件内另有 6 条同属账户 CRUD 的多标签组合，已包含在内），加上 81 条混合语料后，默认目录读取 **3782 行、10 个标签**。各标签出现次数分别为 `asset_account_create` 169、`asset_account_query` 261、`asset_account_update` 229、`asset_account_delete` 103、`transaction_create` 787、`transaction_list` 40、`unknown` 1256、`reminder` 539、`todo_create` 348、`todo_list` 159；混合行中的标签会分别计数。旧的宽泛 `accounting` 文件已拆除，当前训练数据生成四个账户 CRUD 标签和 `transaction_create` / `transaction_list` 两个流水标签，共六个记账相关标签；`unknown` 里含 13 条来自 `transaction_data.txt` 的无金额已付陈述。
 
-`asset_account_data.txt` 覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金和投资等账户，并按 `asset_account_create`（创建）、`asset_account_query`（查询）、`asset_account_update`（更新余额/名称/备注/类型/默认标记/恢复）、`asset_account_delete`（删除/移除/归档/隐藏）四个标签拆分；`transaction_data.txt` 覆盖早餐、餐饮、交通、购物、住房、水电、医疗、教育、宠物、娱乐、收入、退款、报销、还款、中文数字金额和多笔记录。比如“今天吃早饭花了50元”属于 `transaction_create`，“这个月外卖一共四百三”属于 `transaction_list`，“物业费交过了”属于 `unknown`，“创建一个支付宝账户”属于 `asset_account_create`，“查询微信余额”属于 `asset_account_query`。
+`asset_account_data.txt` 覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金和投资等账户，并按 `asset_account_create`（创建）、`asset_account_query`（查询）、`asset_account_update`（更新余额/名称/备注/类型/默认标记/恢复）、`asset_account_delete`（删除/移除/归档/隐藏）四个标签拆分；`transaction_data.txt` 覆盖早餐、餐饮、交通、购物、住房、水电、医疗、教育、宠物、娱乐、收入、退款、报销、还款、中文数字金额、支付渠道前缀（微信支付/支付宝支付/微信资产账户支付等）和多笔记录。比如“今天吃早饭花了50元”“微信支付晚饭35.7”“微信资产账户支付35.7，晚饭”属于 `transaction_create`，“这个月外卖一共四百三”属于 `transaction_list`，“物业费交过了”属于 `unknown`，“创建一个支付宝账户”属于 `asset_account_create`，“查询微信余额”属于 `asset_account_query`。
 
 跨意图多操作预备语料另存于 [`data/annotations/mixed_intents.jsonl`](data/annotations/mixed_intents.jsonl)，目前 **81 条**，通过独立命令导出全部意图标签，默认生成 `data/labeling/mixed_intents_data.txt`：
 
@@ -205,9 +205,9 @@ make export-mixed-intents
 make export-mixed-intents MIXED_INPUT=data/annotations/mixed_intents.jsonl MIXED_OUTPUT=/tmp/mixed_intents.txt
 ```
 
-导出只使用 Python 标准库，不加载 fastText，也不触发训练；JSONL 是标注源数据，81 条源样本对应 81 行导出，不重复计入语料数量。导出顺序为 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder`、`todo`；脚本仍兼容旧输入中的 `accounting` 和 `asset_account` 标签，但当前源数据不再生成它们。格式、输出示例和校验规则见 [`data/annotations/README.md`](data/annotations/README.md)。
+导出只使用 Python 标准库，不加载 fastText，也不触发训练；JSONL 是标注源数据，81 条源样本对应 81 行导出，不重复计入语料数量。导出顺序为 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder`、`todo_create`、`todo_list`；脚本仍兼容旧输入中的 `accounting` 和 `asset_account` 标签，但当前源数据不再生成它们。格式、输出示例和校验规则见 [`data/annotations/README.md`](data/annotations/README.md)。
 
-另外带一份**独立留出测试集** `data/probe/`（当前 **1032 条** = asset_account 248 / transaction 172 / unknown 376 / reminder 108 / todo 84 / 混合多标签 44；账户文件内为 create 57 / query 69 / update 83 / delete 45，流水文件内为 transaction_create 167 / transaction_list 5）。它为 `data/labeling/` 当前加载的每个 `.txt` 训练文件提供对应测试文件，刻意与训练集**零重叠**，用来量「换说法的泛化」：
+另外带一份**独立留出测试集** `data/probe/`（当前 **1040 条** = asset_account 248 / transaction 180 / unknown 376 / reminder 108 / todo_create 59 / todo_list 25 / 混合多标签 44；账户文件内为 create 57 / query 69 / update 83 / delete 45，流水文件内为 transaction_create 175 / transaction_list 5）。它为 `data/labeling/` 当前加载的每个 `.txt` 训练文件提供对应测试文件，刻意与训练集**零重叠**，用来量「换说法的泛化」：
 
 ```bash
 python3 scripts/fasttext_training_script.py -i data/labeling -t data/probe -o /tmp/m.bin --loss ova
@@ -628,8 +628,8 @@ python3 scripts/fasttext_training_script.py -m models/intent.bin -o models/inten
 结论与做法：
 
 * 初期参考规模：正样本 **100~200 条**，unknown 类 **300~500 条**（它要覆盖「其余全部」），
-  并留一份独立测试集（别用同一份数据既调参又报指标）。当前五个分类语料文件共 **3637 条**，
-  并配了 **1032 条**独立留出集 `data/probe`。
+  并留一份独立测试集（别用同一份数据既调参又报指标）。当前五个分类语料文件共 **3701 条**，
+  并配了 **1040 条**独立留出集 `data/probe`。
 * 扩数据按**说法维度**补，不是按条数补：谁花的（我/孩子/公司）、金额写法（`30` / `30元` /
   `32.5` / `1,200` / `三百`）、动词（花/买/交/付/充/订/到账/支出）、口语 vs 书面、是否带时间词。
 * **优先补边界样本**：含金额或数字但不记账的句子——查询「这个月一共花了多少钱」、
@@ -645,7 +645,7 @@ python3 scripts/fasttext_training_script.py -m models/intent.bin -o models/inten
   越明显，模型参数本身也不一致）。要完全可复现请用 `--thread 1`。
 * 历史二分类数据的正负样本约 1:1.13；当前已扩展为八个标签，不要只看整体准确率，使用 `--metrics` 查看每个标签的
   P/R/F1。
-* 指标波动大时优先补数据（每个标签几百条起步）；默认目录读取 3718 条，含 81 条多标签语料，
+* 指标波动大时优先补数据（每个标签几百条起步）；默认目录读取 3782 条，含 81 条多标签语料，
   请用 `-t` 独立留出集评估新数据的效果；旧版指标中的波动幅度仅供参考。
 
 ### 用留出集自评（推荐）
@@ -654,7 +654,7 @@ python3 scripts/fasttext_training_script.py -m models/intent.bin -o models/inten
 python3 scripts/fasttext_training_script.py -i data/labeling -t data/probe -o /tmp/m.bin --loss ova
 ```
 
-这条命令会用**全部 3718 条 `.txt` 数据**训练，在当前 **1032 条留出样本**上评估；提醒和待办语料已自动加载。
+这条命令会用**全部 3782 条 `.txt` 数据**训练，在当前 **1040 条留出样本**上评估；提醒和待办语料已自动加载。
 提醒和待办的留出样本已补齐，训练后应重点查看各标签的召回率及混合样本的多标签命中情况。
 v4 在原来 1842 条训练数据上的历史结果为 **499/499**，本轮新增数据尚未训练评估。
 `--report` 里也会把 `data.test` / `data.test_stats` 一起写进 JSON。
@@ -683,7 +683,7 @@ v4 在原来 1842 条训练数据上的历史结果为 **499/499**，本轮新�
 
   ```json
   {"text": "打车花了25", "predictions": [{"label": "transaction_create", "prob": 0.9512649178504944}], "true_labels": ["transaction_create"], "hit": true}
-  {"text": "提醒我明天交电费", "predictions": [{"label": "reminder", "prob": 0.9632157683372498}], "true_labels": ["reminder"], "hit": true}
+  {"text": "提醒我明天交电费", "predictions": [{"label": "reminder_create", "prob": 0.9632157683372498}], "true_labels": ["reminder_create"], "hit": true}
   ```
 
   待预测文件本身带 `__label__` 时，会自动把真实标签写进 `true_labels` 并给出 `hit`（是否命中），
@@ -700,7 +700,7 @@ v4 在原来 1842 条训练数据上的历史结果为 **499/499**，本轮新�
   （`size_before_mb/size_after_mb/ratio/saved_mb`）与 `verification`
   （`is_quantized/vocab_size_same/labels_same/prediction_agreement`，有评估集时还有前后指标与 `precision_delta`）。
 * 评估集给**目录**（如 `data/probe`）时，脚本会先把目录内 `*.txt` 按文件名排序合并成临时文件再交给
-  fastText（当前数据合并为 1032 条、6 个文件），结束后自动清理。
+  fastText（当前数据合并为 1040 条、6 个文件），结束后自动清理。
 * **多标签数据**会自动检测并用 `loss=ova` 提示；单标签数据在 `--metrics` 里会说明 `P@1 即 accuracy`。
 * 切分时若某个标签样本太少，会打印实际切分比例与目标比例的偏差提醒。
 * autotune 时若验证集同时用于选超参数，会提示指标偏乐观，建议另给 `--test`。
@@ -717,17 +717,17 @@ requirements.txt                   依赖
 README.md                          本文件
 data/needle/chinese_tool_cases.json  Needle 中文工具调用人工用例（27 条）
 data/labeling/asset_account_data.txt  示例数据-资产/负债账户增删改查类（四个 `__label__asset_account_*` 标签，710 条）
-data/labeling/transaction_data.txt     示例数据-已发生账单流水类（`transaction_create` 715 / `transaction_list` 34 / `unknown` 13，共 762 条）
-data/labeling/unknown_data.txt     示例数据-未知类（`__label__unknown` 1237 条）
-data/labeling/reminder_data.txt    示例数据-提醒类（`__label__reminder` 476 条）
-data/labeling/todo_data.txt        示例数据-待办类（`__label__todo` 452 条）
+data/labeling/transaction_data.txt     示例数据-已发生账单流水类（`transaction_create` 767 / `transaction_list` 40 / `unknown` 13，共 820 条）
+data/labeling/unknown_data.txt     示例数据-未知类（`__label__unknown` 1243 条）
+data/labeling/reminder_data.txt    示例数据-提醒类（`reminder_create`/`reminder_list` 共 476 条）
+data/labeling/todo_data.txt        示例数据-待办类（`todo_create` 306 / `todo_list` 146，共 452 条）
 data/annotations/mixed_intents.jsonl  跨意图多操作标注源数据（81 条，本文件不直接传给训练脚本）
 data/labeling/mixed_intents_data.txt  上述 JSONL 的多标签导出（81 行，默认目录训练会加载）
 data/probe/asset_account_data.txt  资产/负债账户独立留出测试集（248 条，与训练集零重叠）
-data/probe/transaction_data.txt     已发生账单流水独立留出测试集（`transaction_create` 167 / `transaction_list` 5，共 172 条，与训练集零重叠）
+data/probe/transaction_data.txt     已发生账单流水独立留出测试集（`transaction_create` 175 / `transaction_list` 5，共 180 条，与训练集零重叠）
 data/probe/unknown_data.txt        独立留出测试集-未知类（376 条，与训练集零重叠）
 data/probe/reminder_data.txt       提醒类独立留出测试集（108 条，与训练集零重叠）
-data/probe/todo_data.txt           待办类独立留出测试集（84 条，与训练集零重叠）
+data/probe/todo_data.txt           待办类独立留出测试集（`todo_create` 59 / `todo_list` 25，共 84 条，与训练集零重叠）
 data/probe/mixed_intents_data.txt  跨意图多标签独立留出测试集（44 条，与训练集零重叠；`-t data/probe` 合并评估）
 data/LABELING.md                   标注规范：判定顺序、边界约定、覆盖维度、实测指标
 models/finalers.bin(.report.json)  默认命令的产物（模型产物默认不进 git；`models/` 已在 `.gitignore` 中忽略）

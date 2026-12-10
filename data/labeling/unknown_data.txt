@@ -1235,3 +1235,9 @@ __label__unknown 我今年还剩多少结余
 __label__unknown 帮我给饭卡充值200元
 __label__unknown 往饭卡充500块
 __label__unknown 给校园卡充100元
+__label__unknown 把200美元换成人民币，再换算300欧元
+__label__unknown 200美元换成人民币后换算成欧元
+__label__unknown 300欧元换算成人民币是多少
+__label__unknown 100美元换成人民币再换算300欧元
+__label__unknown 500美元换成欧元是多少
+__label__unknown 200美元能换多少人民币
