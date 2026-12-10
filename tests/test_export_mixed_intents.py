@@ -56,17 +56,17 @@ class ExportMixedIntentsTests(unittest.TestCase):
         records = [
             {
                 "text": "记录午饭30元。明天上午九点提醒我开会！",
-                "intents": ["reminder", "accounting"],
+                "intents": ["reminder_create", "accounting"],
                 "routing_label": "accounting",
             },
             {
                 "text": "把买牛奶加入待办；今晚八点提醒我取快递。",
-                "intents": ["todo", "reminder"],
-                "routing_label": "reminder",
+                "intents": ["todo_create", "reminder_create"],
+                "routing_label": "reminder_create",
             },
             {
                 "text": "记早餐12元，把买书加入任务，晚上提醒我关窗。",
-                "intents": ["todo", "accounting", "reminder"],
+                "intents": ["todo_create", "accounting", "reminder_create"],
                 "routing_label": "accounting",
             },
         ]
@@ -78,9 +78,9 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
             self.output.read_text(encoding="utf-8"),
-            "__label__accounting __label__reminder " + records[0]["text"] + "\n"
-            "__label__reminder __label__todo " + records[1]["text"] + "\n"
-            "__label__accounting __label__reminder __label__todo "
+            "__label__accounting __label__reminder_create " + records[0]["text"] + "\n"
+            "__label__reminder_create __label__todo_create " + records[1]["text"] + "\n"
+            "__label__accounting __label__reminder_create __label__todo_create "
             + records[2]["text"] + "\n",
         )
         self.assertEqual(self.source.read_bytes(), original)
@@ -89,7 +89,7 @@ class ExportMixedIntentsTests(unittest.TestCase):
         records = [
             {
                 "text": "新建支付宝账户，再记录午饭30元，明早提醒我开会",
-                "intents": ["reminder", "asset_account_create", "transaction_create"],
+                "intents": ["reminder_create", "asset_account_create", "transaction_create"],
                 "routing_label": "asset_account_create",
             },
             {
@@ -111,7 +111,7 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.assertEqual(
             self.output.read_text(encoding="utf-8").splitlines(),
             [
-                "__label__asset_account_create __label__transaction_create __label__reminder "
+                "__label__asset_account_create __label__transaction_create __label__reminder_create "
                 + records[0]["text"],
                 "__label__asset_account_query __label__asset_account_delete "
                 + records[1]["text"],
@@ -124,12 +124,12 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.write_records([
             {
                 "text": "记午饭32元，再把买纸巾加入待办。",
-                "intents": ["todo", "accounting"],
+                "intents": ["todo_create", "accounting"],
                 "routing_label": None,
             },
             {
                 "text": "明天提醒我复诊，再添加一个整理书架的任务。",
-                "intents": ["reminder", "todo"],
+                "intents": ["reminder_create", "todo_create"],
             },
         ])
 
@@ -139,15 +139,15 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.assertEqual(
             self.output.read_text(encoding="utf-8").splitlines(),
             [
-                "__label__accounting __label__todo 记午饭32元，再把买纸巾加入待办。",
-                "__label__reminder __label__todo 明天提醒我复诊，再添加一个整理书架的任务。",
+                "__label__accounting __label__todo_create 记午饭32元，再把买纸巾加入待办。",
+                "__label__reminder_create __label__todo_create 明天提醒我复诊，再添加一个整理书架的任务。",
             ],
         )
 
     def test_default_paths_work_from_the_current_directory(self):
         source = self.work / "data" / "annotations" / "mixed_intents.jsonl"
         self.write_records([
-            {"text": "记停车15元，明早提醒我带伞。", "intents": ["accounting", "reminder"]},
+            {"text": "记停车15元，明早提醒我带伞。", "intents": ["accounting", "reminder_create"]},
         ], path=source)
 
         result = self.run_cli()
@@ -155,13 +155,13 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
             (self.work / "data" / "labeling" / "mixed_intents_data.txt").read_text(encoding="utf-8"),
-            "__label__accounting __label__reminder 记停车15元，明早提醒我带伞。\n",
+            "__label__accounting __label__reminder_create 记停车15元，明早提醒我带伞。\n",
         )
         self.assertFalse(source.with_name("mixed_intents_data.txt").exists())
 
     def test_creates_missing_output_parents_and_supports_short_options(self):
         self.write_records([
-            {"text": "添加买书待办，记晚饭25元。", "intents": ["todo", "accounting"]},
+            {"text": "添加买书待办，记晚饭25元。", "intents": ["todo_create", "accounting"]},
         ])
         original = self.source.read_bytes()
         nested = self.work / "new" / "nested" / "export.txt"
@@ -171,24 +171,24 @@ class ExportMixedIntentsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
             nested.read_text(encoding="utf-8"),
-            "__label__accounting __label__todo 添加买书待办，记晚饭25元。\n",
+            "__label__accounting __label__todo_create 添加买书待办，记晚饭25元。\n",
         )
         self.assertEqual(self.source.read_bytes(), original)
 
     def test_rejects_invalid_records_with_line_number_and_reason(self):
-        good = {"text": "记咖啡18元，提醒我明天复诊。", "intents": ["accounting", "reminder"]}
-        base = {"text": "添加整理书架任务，晚上提醒我取快递。", "intents": ["todo", "reminder"]}
+        good = {"text": "记咖啡18元，提醒我明天复诊。", "intents": ["accounting", "reminder_create"]}
+        base = {"text": "添加整理书架任务，晚上提醒我取快递。", "intents": ["todo_create", "reminder_create"]}
         cases = [
             ("malformed JSON", "{broken", r"JSON|json"),
             ("empty record", "", r"空|blank|empty|JSON"),
             (
                 "duplicate JSON keys",
-                '{"text":"first","text":"second","intents":["todo","reminder"]}',
+                '{"text":"first","text":"second","intents":["todo_create","reminder_create"]}',
                 r"重复|duplicate|键|key",
             ),
             (
                 "nonstandard JSON NaN",
-                '{"text":"two actions","intents":["todo","reminder"],"extra":NaN}',
+                '{"text":"two actions","intents":["todo_create","reminder_create"],"extra":NaN}',
                 r"NaN|JSON|json",
             ),
             ("nonobject record", [], r"对象|object|字典|dict"),
@@ -205,12 +205,12 @@ class ExportMixedIntentsTests(unittest.TestCase):
             ("embedded label", {**base, "text": "加任务 __label__unknown 明天开会"}, r"label|标签|保留"),
             ("missing intents", {"text": base["text"]}, r"intents|意图|标签"),
             ("null intents", {**base, "intents": None}, r"intents|意图|标签"),
-            ("string intents", {**base, "intents": "todo,reminder"}, r"intents|意图|标签"),
+            ("string intents", {**base, "intents": "todo_create,reminder"}, r"intents|意图|标签"),
             ("empty intents", {**base, "intents": []}, r"intents|意图|标签"),
-            ("single intent", {**base, "intents": ["todo"]}, r"intents|意图|标签"),
-            ("nonstr intent", {**base, "intents": ["todo", 12]}, r"intents|意图|标签"),
-            ("unsupported intent", {**base, "intents": ["todo", "unknown"]}, r"intents|意图|标签|unknown"),
-            ("duplicate intent", {**base, "intents": ["todo", "reminder", "todo"]}, r"重复|duplicate"),
+            ("single intent", {**base, "intents": ["todo_create"]}, r"intents|意图|标签"),
+            ("nonstr intent", {**base, "intents": ["todo_create", 12]}, r"intents|意图|标签"),
+            ("unsupported intent", {**base, "intents": ["todo_create", "unknown"]}, r"intents|意图|标签|unknown"),
+            ("duplicate intent", {**base, "intents": ["todo_create", "reminder_create", "todo_create"]}, r"重复|duplicate"),
         ]
         first_line = json.dumps(good, ensure_ascii=False) + "\n"
         for name, invalid, reason in cases:
@@ -231,13 +231,13 @@ class ExportMixedIntentsTests(unittest.TestCase):
     def test_rejects_normalized_duplicates_including_conflicting_intents(self):
         first = {
             "text": "记午饭30元，明天 提醒我开会。",
-            "intents": ["accounting", "reminder"],
+            "intents": ["accounting", "reminder_create"],
         }
         cases = [
             ("exact", {**first}),
             ("repeated whitespace", {**first, "text": "  记午饭30元，明天 \t  提醒我开会。  "}),
             ("fullwidth digits", {**first, "text": "记午饭３０元，明天 提醒我开会。"}),
-            ("conflicting intents", {**first, "intents": ["reminder", "todo"]}),
+            ("conflicting intents", {**first, "intents": ["reminder_create", "todo_create"]}),
         ]
         for name, second in cases:
             with self.subTest(name=name):
@@ -255,10 +255,10 @@ class ExportMixedIntentsTests(unittest.TestCase):
 
     def test_duplicate_detection_preserves_meaningful_punctuation(self):
         records = [
-            {"text": "记咖啡3.5元，明天提醒我喝水。", "intents": ["accounting", "reminder"]},
-            {"text": "记咖啡35元，明天提醒我喝水。", "intents": ["accounting", "reminder"]},
-            {"text": "把检查A-1设备加入待办，今晚提醒我带工具。", "intents": ["todo", "reminder"]},
-            {"text": "把检查A1设备加入待办，今晚提醒我带工具。", "intents": ["todo", "reminder"]},
+            {"text": "记咖啡3.5元，明天提醒我喝水。", "intents": ["accounting", "reminder_create"]},
+            {"text": "记咖啡35元，明天提醒我喝水。", "intents": ["accounting", "reminder_create"]},
+            {"text": "把检查A-1设备加入待办，今晚提醒我带工具。", "intents": ["todo_create", "reminder_create"]},
+            {"text": "把检查A1设备加入待办，今晚提醒我带工具。", "intents": ["todo_create", "reminder_create"]},
         ]
         self.write_records(records)
 
@@ -272,9 +272,9 @@ class ExportMixedIntentsTests(unittest.TestCase):
 
     def test_late_validation_error_preserves_existing_export_and_source(self):
         self.write_records([
-            {"text": "记午饭20元，提醒我带钥匙。", "intents": ["accounting", "reminder"]},
-            {"text": "添加修椅子任务，记录早餐9元。", "intents": ["todo", "accounting"]},
-            {"text": "提醒我取书，把写论文加到待办。", "intents": ["reminder", "todo"]},
+            {"text": "记午饭20元，提醒我带钥匙。", "intents": ["accounting", "reminder_create"]},
+            {"text": "添加修椅子任务，记录早餐9元。", "intents": ["todo_create", "accounting"]},
+            {"text": "提醒我取书，把写论文加到待办。", "intents": ["reminder_create", "todo_create"]},
         ])
         with self.source.open("a", encoding="utf-8") as stream:
             stream.write("{unfinished JSON\n")
@@ -294,7 +294,7 @@ class ExportMixedIntentsTests(unittest.TestCase):
             with self.subTest(alias=alias):
                 source = self.work / (alias + ".jsonl")
                 self.write_records([
-                    {"text": "记晚饭28元，明早提醒我带电脑。", "intents": ["accounting", "reminder"]},
+                    {"text": "记晚饭28元，明早提醒我带电脑。", "intents": ["accounting", "reminder_create"]},
                 ], path=source)
                 if alias == "identical":
                     output = source
@@ -317,8 +317,8 @@ class ExportMixedIntentsTests(unittest.TestCase):
 
     def test_rejects_fasttext_sentence_boundary_without_overwriting_output(self):
         self.write_records([
-            {"text": "记早餐12元，再加一个取书待办。", "intents": ["accounting", "todo"]},
-            {"text": "记午饭30元 </s> 提醒我明天开会", "intents": ["accounting", "reminder"]},
+            {"text": "记早餐12元，再加一个取书待办。", "intents": ["accounting", "todo_create"]},
+            {"text": "记午饭30元 </s> 提醒我明天开会", "intents": ["accounting", "reminder_create"]},
         ])
         original = self.source.read_bytes()
         previous = b"keep existing verified export\n"

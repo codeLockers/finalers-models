@@ -170,3 +170,11 @@ __label__transaction_create 这月保险自动扣款728.3元
 __label__transaction_create 和朋友聚餐我先垫付了126元
 __label__transaction_create 商家退货款到账45元
 __label__transaction_create 本月分期还款扣了760元
+__label__transaction_create 微信支付早餐11.8
+__label__transaction_create 微信支付午饭29.9
+__label__transaction_create 支付宝支付晚饭39
+__label__transaction_create 微信资产账户支付晚饭27.6
+__label__transaction_create 微信资产账户支付午饭31.5
+__label__transaction_create 微信零钱支付奶茶15
+__label__transaction_create 现金支付买菜28.4
+__label__transaction_create 银行卡支付打车26

@@ -30,8 +30,10 @@ INTENT_ORDER = (
     "transaction_create",
     "transaction_list",
     "accounting",
-    "reminder",
-    "todo",
+    "reminder_create",
+    "reminder_list",
+    "todo_create",
+    "todo_list",
 )
 LABEL_PREFIX = "__label__"
 ALLOWED_FIELDS = {"text", "intents", "routing_label"}
