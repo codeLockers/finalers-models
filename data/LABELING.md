@@ -8,18 +8,18 @@
 
 | 文件 | 用途 | 规模 |
 | --- | --- | --- |
-| `labeling/*.txt` | 训练 + 调参（`-i data/labeling` 合并读取） | **4036 行**：`asset_account_data.txt` 746 / `transaction_data.txt` 925 / `unknown_data.txt` 1262 / `reminder_data.txt` 496 / `todo_data.txt` 513 / `mixed_intents_data.txt` 94 |
-| `probe/*.txt` | 独立留出测试集（`-t data/probe` 合并读取） | **1050 行**：`asset_account_data.txt` 248 / `transaction_data.txt` 195 / `unknown_data.txt` 371 / `reminder_data.txt` 108 / `todo_data.txt` 84 / `mixed_intents_data.txt` 44 |
+| `labeling/*.txt` | 训练 + 调参（`-i data/labeling` 合并读取） | **4138 行**：`asset_account_data.txt` 765 / `transaction_data.txt` 967 / `unknown_data.txt` 1275 / `reminder_data.txt` 511 / `todo_data.txt` 526 / `mixed_intents_data.txt` 94 |
+| `probe/*.txt` | 独立留出测试集（`-t data/probe` 合并读取） | **1069 行**：`asset_account_data.txt` 254 / `transaction_data.txt` 206 / `unknown_data.txt` 373 / `reminder_data.txt` 108 / `todo_data.txt` 84 / `mixed_intents_data.txt` 44 |
 
-`asset_account_data.txt` 的单标签样本按增删改查拆成四个标签：`asset_account_create`（创建账户、登记初始余额/额度/尾号/备注）164 条、`asset_account_query`（余额/额度/欠款/净资产/账户列表/账户详情查询）255 条、`asset_account_update`（修改余额、额度、名称、备注、类型、币种、默认标记、恢复启用）235 条、`asset_account_delete`（删除、移除、归档、隐藏）98 条；另有 6 条同时包含两个账户 CRUD 动作的多标签组合句。覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金、投资等账户。
+`asset_account_data.txt` 的单标签样本按增删改查拆成四个标签：`asset_account_create`（创建账户、登记初始余额/额度/尾号/备注）164 条、`asset_account_query`（余额/额度/欠款/净资产/账户列表/账户详情查询）255 条、`asset_account_update`（修改余额、额度、名称、备注、类型、币种、默认标记、恢复启用）254 条、`asset_account_delete`（删除、移除、归档、隐藏）98 条；另有 6 条同时包含两个账户 CRUD 动作的多标签组合句。覆盖现金、微信、支付宝、银行卡、信用卡、花呗、贷款、医保、公积金、投资等账户。
 
 `transaction_data.txt` 的单标签样本覆盖早餐、餐饮、交通、购物、住房、水电、医疗、教育、宠物、娱乐、收入、退款、报销、还款和补记账单，支持中文数字、角/毛、小数、极简口语、多笔记录和不同时间表达。明确新增单笔流水（含“外卖45”这类品类+金额简写，以及“记一笔/补记/补录/登记”等记录指令）标 `transaction_create`；支付渠道前缀（“微信支付”“支付宝支付”“微信资产账户支付”“银行卡支付”“现金支付”等）+ 品类 + 金额的已发生消费陈述同样标 `transaction_create`，如“微信支付晚饭35.7”“微信资产账户支付35.7，晚饭”；**两端都是本人资产账户的明确转账**（“支付宝转100元到微信”“从我的支付宝转八百元到工行卡”“把工行卡里的500元转到微信”）同样标 `transaction_create`，不要求出现“了/已经/过”；“这个月外卖一共四百三”“上个月总收入15000元”这类按周期汇总/统计的句子标 `transaction_list`；“物业费交过了”“水费交了”这类已发生但没有金额的陈述标 `unknown`。例：“今天吃早饭花了50元” → `transaction_create`，“这周咖啡一共花了96元” → `transaction_list`。
 
 `unknown_data.txt` 仍保留收支统计、账单明细/支付状态查询、向个人转账和单端账户转账等实际支付/转账/充值/还款动作、方法咨询、算数和其它未覆盖请求；另有 13 条无金额的已付陈述留在 `transaction_data.txt` 中标为 `unknown`。咨询“如何创建资产账户”不等于立即执行账户创建；费用余额也不等于资产账户余额。
 
-当前目录读取 `*.txt`，五份分类语料和一份混合语料会自动加载，共十一类标签：`asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`unknown`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list`。分类语料行共 **3942**（其中账户文件含 6 条 CRUD 多标签组合），混合行 **94**；混合行中的标签计数为 `asset_account_create` 9、`asset_account_query` 10、`asset_account_update` 20、`asset_account_delete` 9、`transaction_create` 25、`reminder_create` 52、`reminder_list` 20、`todo_create` 53、`todo_list` 13。
+当前目录读取 `*.txt`，五份分类语料和一份混合语料会自动加载，共十一类标签：`asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`unknown`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list`。分类语料行共 **4044**（其中账户文件含 6 条 CRUD 多标签组合），混合行 **94**；混合行中的标签计数为 `asset_account_create` 9、`asset_account_query` 10、`asset_account_update` 20、`asset_account_delete` 9、`transaction_create` 25、`reminder_create` 52、`reminder_list` 20、`todo_create` 53、`todo_list` 13。
 
-`data/probe/` 与训练文本规范化后零重叠，共 **1050 行**；其中单标签 1006 行，跨意图 44 行；账户留出集内为 create 57 / query 69 / update 83 / delete 45。新增数据后应先运行格式、重复和跨集合重叠检查，再进行训练或评估。
+`data/probe/` 与训练文本规范化后零重叠，共 **1069 行**；其中单标签 1025 行，跨意图 44 行；账户留出集内为 create 57 / query 69 / update 89 / delete 45。新增数据后应先运行格式、重复和跨集合重叠检查，再进行训练或评估。
 
 跨意图标注源数据位于 [`annotations/mixed_intents.jsonl`](annotations/mixed_intents.jsonl)，共 **94 条**；运行 `make export-mixed-intents` 默认导出到 [`labeling/mixed_intents_data.txt`](labeling/mixed_intents_data.txt)。导出脚本按 `asset_account_create`、`asset_account_query`、`asset_account_update`、`asset_account_delete`、`transaction_create`、`transaction_list`、`reminder_create`、`reminder_list`、`todo_create`、`todo_list` 的固定顺序写出全部标签。
 
@@ -34,6 +34,7 @@
 | 账本余额与实际支付 | “把账本现金账户余额校准为300元” → `asset_account_update` | “帮我给现金账户转300元”“帮我充值公交卡” → `unknown` |
 | 账户间转账 | “支付宝转100元到微信”“从我的支付宝转八百元到工行卡”“把工行卡里的500元转到微信” → `transaction_create`（两端都是本人账户，不要求“了/已经”） | “给朋友转账三千元”“帮我转200给李四” → `unknown`（收款方是个人）；“帮我给现金账户转300元” → `unknown`（未给出转出账户） |
 | 支付渠道前缀 vs 余额修改 | “微信支付晚饭35.7”“微信资产账户支付35.7，晚饭” → `transaction_create`（有品类+金额的已发生消费） | “把微信资产账户余额改成35.7元”“微信资产账户余额35.7” → `asset_account_update` |
+| 银行扣款/还款 vs 账户管理 | “招商银行储蓄卡扣款 ¥300，闪电代利息”“微信付款 ¥50，汽车充电”“招商银行信用卡还款2000元” → `transaction_create`（已发生的扣款/消费/还款） | “更新支付宝余额99元”“更新招商银行信用卡欠款余额为2000元” → `asset_account_update`；“招商银行信用卡还款日是哪天”“招商银行储蓄卡扣款是什么” → `unknown` |
 | 账户操作与账单同时出现 | “新建现金账户，同时记录晚饭支出” → `asset_account_create` + `transaction_create` | 只把“创建现金账户”列入待办 → `todo_create` |
 | 提醒/待办 | “明早提醒我查余额” → `reminder_create`；“把查余额加入待办” → `todo_create` | 普通日程陈述或方法咨询 → `unknown` |
 | 待办与否定提醒 | “把预约复查和领药加入清单，先不设提醒” → `todo_create` | “取消已经设置的复诊提醒” → `reminder_list`；“不要建待办，只设提醒” → `reminder_create` |
@@ -42,6 +43,8 @@
 每个语料文件围绕一个主题；一句话有多个独立请求时保留在 `mixed_intents_data.txt`，并在 JSONL 源文件中写全标签。账户管理和流水记录的边界分别以四个 `asset_account_*` 标签与 `transaction_create` / `transaction_list` 为准，旧的宽泛 `accounting` 和笼统 `asset_account` 标签已从训练和 probe 文件中移除。归档、隐藏、删除归 `asset_account_delete`；恢复、重新启用、取消归档归 `asset_account_update`。
 
 支付渠道前缀（`微信支付`、`支付宝支付`、`微信资产账户支付`、`银行卡支付`、`现金支付` 等）后接品类与金额，是在陈述一笔已发生的消费，标 `transaction_create`，不因缺少“了/已经/过”而改标 `unknown`；**两端都是本人资产账户的明确转账**（“支付宝转100元到微信”“从我的支付宝转八百元到工行卡”）同样标 `transaction_create`，同样不受完成标记限制。与之相对，“帮我支付这笔订单”“帮我给现金账户转300元”“帮我充值公交卡”“给朋友转账三千元”等未完成的支付/单端转账/向个人转账/充值请求仍标 `unknown`。区分账户修改与消费要看动作对象：修改余额/额度/名称用 `asset_account_update`，用账户“支付”某笔消费或账户间转账用 `transaction_create`。
+
+银行全称 + `储蓄卡`/`借记卡` + `扣款`/`消费`/`支出` + 金额，以及银行全称 + `信用卡还款` + 金额，是已发生的流水，标 `transaction_create`；不要因为出现“招商银行信用卡”等账户实体词就判成 `asset_account_*`。与之相对，`更新`/`修改`/`调整`/`校准` + 账户 + `余额` + 金额（如“更新支付宝余额99元”“修改微信余额200元”）标 `asset_account_update`。金额带 `¥`/`￥` 符号不改变上述判定；无金额的扣款/还款查询（如“招商银行储蓄卡扣款是什么”“信用卡还款日是哪天”）仍标 `unknown`。
 
 ## 2. 历史二分类语料的判定规则
 

@@ -1260,3 +1260,16 @@ __label__unknown 帮我给微信账户转200元
 __label__unknown 帮我给支付宝账户转100元
 __label__unknown 给银行卡账户转500元
 __label__unknown 帮我往现金账户转300块
+__label__unknown 招商银行储蓄卡扣款是什么
+__label__unknown 查一下招商银行储蓄卡扣款记录
+__label__unknown 招商银行储蓄卡扣款明细在哪看
+__label__unknown 这笔招商银行扣款是买什么
+__label__unknown 招商银行信用卡还款日是哪天
+__label__unknown 推荐一个周末去的地方
+__label__unknown 推荐几个周末去处
+__label__unknown 推荐一个周末玩的地方
+__label__unknown 推荐一个周末出游地点
+__label__unknown 周末去处推荐一个
+__label__unknown 帮我推荐个周末放松的地方
+__label__unknown 推荐一个周末遛娃的去处
+__label__unknown 推荐一个附近适合周末去的地方

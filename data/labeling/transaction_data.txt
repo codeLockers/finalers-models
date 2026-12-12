@@ -923,3 +923,45 @@ __label__transaction_create 把余额从微信转到银行卡
 __label__transaction_create 从A账户转500元到B账户
 __label__transaction_create A账户转100元到B账户
 __label__transaction_create 从账户A转200元到账户B
+__label__transaction_create 微信付款 ¥50，汽车充电
+__label__transaction_create 微信支付 ¥50，汽车充电
+__label__transaction_create 微信付款 ¥50，电动汽车充电
+__label__transaction_create 微信付款 ¥120，汽车充电费
+__label__transaction_create 微信付款 ¥35.5，午饭
+__label__transaction_create 微信付款 ¥25，停车费
+__label__transaction_create 支付宝付款 ¥68，超市购物
+__label__transaction_create 支付宝付款 ¥80，汽车加油
+__label__transaction_create 支付宝支付 ¥128，水电费
+__label__transaction_create 银行卡付款 ¥300，房租
+__label__transaction_create 银行卡支付 ¥99，话费
+__label__transaction_create 现金付款 ¥46，买菜
+__label__transaction_create 招商银行储蓄卡扣款 ¥300，闪电代利息
+__label__transaction_create 招商银行储蓄卡扣款 ¥300，闪电贷利息
+__label__transaction_create 招商银行储蓄卡扣款300元，闪电贷利息
+__label__transaction_create 招商银行储蓄卡扣款300元
+__label__transaction_create 招商银行储蓄卡扣款 ¥300，利息
+__label__transaction_create 招商银行借记卡扣款 ¥300
+__label__transaction_create 招商银行储蓄卡消费 ¥300
+__label__transaction_create 招商银行储蓄卡支出 ¥300
+__label__transaction_create 建设银行储蓄卡扣款 ¥200，水电费
+__label__transaction_create 建设银行储蓄卡扣款200元，水电费
+__label__transaction_create 工商银行储蓄卡扣款 ¥128，话费
+__label__transaction_create 工商银行储蓄卡扣款128元，话费
+__label__transaction_create 农业银行借记卡扣款 ¥56，超市购物
+__label__transaction_create 中国银行储蓄卡扣款 ¥88，会员费
+__label__transaction_create 交通银行储蓄卡扣款 ¥500，房租
+__label__transaction_create 邮储银行借记卡扣款 ¥36，早餐
+__label__transaction_create 招商银行信用卡还款2000元
+__label__transaction_create 招商银行信用卡还款 ¥2000
+__label__transaction_create 招商银行信用卡还了2000元
+__label__transaction_create 招商银行信用卡还款两千元
+__label__transaction_create 招商银行信用卡自动还款2000元
+__label__transaction_create 招商银行信用卡还了 ¥2000
+__label__transaction_create 工商银行信用卡还款3000元
+__label__transaction_create 工商银行信用卡还款 ¥3000
+__label__transaction_create 建设银行信用卡还款1500元
+__label__transaction_create 中国银行信用卡还款 ¥5000
+__label__transaction_create 农业银行信用卡还款2500元
+__label__transaction_create 交通银行信用卡还款800元
+__label__transaction_create 平安银行信用卡还款1200元
+__label__transaction_create 邮储银行信用卡还款600元
