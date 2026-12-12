@@ -13,7 +13,7 @@
 #      make eval-ftz                      # 用留出集测试 .ftz 模型
 #      make tune DURATION=120             # 自动调参
 #      make mobile                        # 复用 .bin 量化导出 -> models/finalers_mobile.ftz
-#      make mobile-train                  # 一步训练+量化端侧模型（dim=20, bucket=50000）
+#      make mobile-train                  # 一步训练+量化端侧模型（dim=20, bucket=50000, epoch=90）
 #      make run-needle-virtual             # 创建 Needle 虚拟环境
 #      make install-needle-virtual         # 在 Needle 虚拟环境安装 cactus-needle
 #      make test-needle                    # 测试中文资产账户增删改查工具
@@ -55,6 +55,7 @@ TEXT      ?= 午饭花了30块
 # MOBILE_THREAD=1：牺牲一点训练速度，换取多次构建完全一致的端侧模型（fastText 多线程是异步 SGD）
 MOBILE_DIM    ?= 20
 MOBILE_BUCKET ?= 50000
+MOBILE_EPOCH  ?= 90
 MOBILE_THREAD ?= 1
 
 # 「一条完整命令」也可以直接定义成变量；recipe 里写 $(TRAIN) 就是展开整行
@@ -64,7 +65,8 @@ TUNE      = $(PY) -i $(DATA) -o $(MODEL_DIR)/tuned.bin --autotune --autotune-dur
 QUANTIZE  = $(PY) -m $(MODEL) --quantize -o $(MOBILE) -t $(HOLDOUT)
 # 一步到位：直接用原始数据训练小模型并量化，产物同样是 $(MOBILE)
 MOBILE_TRAIN = $(PY) -i $(DATA) -o $(MOBILE) -t $(HOLDOUT) \
-               --dim $(MOBILE_DIM) --bucket $(MOBILE_BUCKET) --quantize --thread $(MOBILE_THREAD)
+               --dim $(MOBILE_DIM) --bucket $(MOBILE_BUCKET) --epoch $(MOBILE_EPOCH) \
+               --quantize --thread $(MOBILE_THREAD)
 
 # DATA/HOLDOUT 是目录时，依赖必须落到具体文件上：只依赖目录的话，加减文件才会更新目录 mtime，
 # 原地改写 data/labeling/*.txt 不会触发重训（make 只比较 mtime）。
@@ -178,9 +180,9 @@ $(MOBILE): $(MODEL) $(HOLDOUT_FILES)
 	$(QUANTIZE)
 
 # make mobile-train PYTHON=.venv/bin/python
-mobile-train: ## 从原始数据一步训练+量化端侧模型（dim=20, bucket=50000, thread=1）
+mobile-train: ## 从原始数据一步训练+量化端侧模型（dim=20, bucket=50000, epoch=90, thread=1）
 	@mkdir -p $(MODEL_DIR)
-	@echo ">> 训练+量化 $(MOBILE)  (dim=$(MOBILE_DIM), bucket=$(MOBILE_BUCKET), thread=$(MOBILE_THREAD))"
+	@echo ">> 训练+量化 $(MOBILE)  (dim=$(MOBILE_DIM), bucket=$(MOBILE_BUCKET), epoch=$(MOBILE_EPOCH), thread=$(MOBILE_THREAD))"
 	$(MOBILE_TRAIN)
 
 # -----------------------------------------------------------------------------
