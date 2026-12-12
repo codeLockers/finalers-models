@@ -193,3 +193,14 @@ __label__transaction_create 把支付宝余额转进银行卡
 __label__transaction_create 从零钱转90元到支付宝
 __label__transaction_create 微信钱包转120元到工行卡
 __label__transaction_create 现金账户转250元到支付宝
+__label__transaction_create 微信付款 ¥66，汽车充电
+__label__transaction_create 微信付款¥42，电车充电
+__label__transaction_create 微信支付 ¥58，汽车充电
+__label__transaction_create 支付宝付款 ¥88，汽车保养
+__label__transaction_create 建设银行储蓄卡扣款 ¥260，房贷利息
+__label__transaction_create 工商银行借记卡扣款 ¥150，物业费
+__label__transaction_create 农业银行储蓄卡扣款 ¥75，话费
+__label__transaction_create 交通银行信用卡还款1800元
+__label__transaction_create 建设银行信用卡还了2200元
+__label__transaction_create 工商银行信用卡还款 ¥3200
+__label__transaction_create 中国银行信用卡还款3500元
