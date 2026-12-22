@@ -1537,3 +1537,14 @@ __label__unknown 查询体重记录
 __label__unknown 体重记录怎么导出
 __label__unknown 体重记录保存在哪里
 __label__unknown 体重记录可以修改吗
+__label__unknown 记录一下本周的工作周报
+__label__unknown 记录本周的工作周报要点
+__label__unknown 记录本周的工作周报内容要点
+__label__unknown 记录本周工作周报内容
+__label__unknown 记一下本周的工作周报内容
+__label__unknown 记录这周的工作周报
+__label__unknown 记录这周的工作周报内容
+__label__unknown 记录上周的工作周报
+__label__unknown 记录上周的工作周报内容
+__label__unknown 记录一下上周的工作周报
+__label__unknown 记录今天的周报内容
