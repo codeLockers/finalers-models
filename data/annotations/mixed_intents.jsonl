@@ -92,3 +92,9 @@
 {"text":"查一下支付宝账户余额，顺便取消周末的喝水提醒","intents":["asset_account_query","reminder_list"],"routing_label":"asset_account_query"}
 {"text":"记录退款到账120元，恢复周四提交申请提醒，并把核对回执加入任务","intents":["transaction_create","reminder_list","todo_create"],"routing_label":"transaction_create"}
 {"text":"删除重复的支付宝账户，并补记昨晚的咖啡支出28元","intents":["asset_account_delete","transaction_create"],"routing_label":"transaction_create"}
+{"text":"记录今天的体重70公斤，再提醒我晚上喝水","intents":["record_create","reminder_create"],"routing_label":"record_create"}
+{"text":"先记录今天的日报，再把提交日报加入待办","intents":["record_create","todo_create"],"routing_label":"record_create"}
+{"text":"记录今天的体重70公斤，顺便记一下午饭花了30元","intents":["record_create","transaction_create"],"routing_label":"record_create"}
+{"text":"记录今天的日报，明天早上提醒我发邮件","intents":["record_create","reminder_create"],"routing_label":"record_create"}
+{"text":"记录今天的体重，再新建一个健康待办","intents":["record_create","todo_create"],"routing_label":"record_create"}
+{"text":"记录今天的体重65公斤，并把健康检查加入待办","intents":["record_create","todo_create"],"routing_label":"record_create"}

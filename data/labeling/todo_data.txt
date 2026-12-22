@@ -524,3 +524,7 @@ __label__todo_create 取消交物业费的旧任务，再添加核对物业费�
 __label__todo_create 取消重复的买菜任务，同时新增购买水果的待办
 __label__todo_create 先删除旧的跑步任务，再新增每天步行三十分钟的待办
 __label__todo_create 取消旧的体检任务，新增预约牙医的待办
+__label__todo_create 把交水电费和取快递记成两件待办
+__label__todo_create 把洗车和保养记成两件未完成的事
+__label__todo_create 把写报告和开会记成两件待办事项
+__label__todo_create 把买电池和修台灯记成两件要做的事

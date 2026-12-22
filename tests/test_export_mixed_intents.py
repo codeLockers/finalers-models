@@ -120,6 +120,38 @@ class ExportMixedIntentsTests(unittest.TestCase):
             ],
         )
 
+    def test_orders_record_create_between_transaction_and_reminder(self):
+        records = [
+            {
+                "text": "记录今天的体重70公斤，再提醒我晚上喝水",
+                "intents": ["record_create", "reminder_create"],
+                "routing_label": "record_create",
+            },
+            {
+                "text": "记录今天的日报，再把提交日报加入待办",
+                "intents": ["todo_create", "record_create"],
+                "routing_label": "record_create",
+            },
+            {
+                "text": "记录血压120/80，顺便记一下午饭花了30元",
+                "intents": ["transaction_create", "record_create"],
+                "routing_label": "record_create",
+            },
+        ]
+        self.write_records(records)
+
+        result = self.export()
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            self.output.read_text(encoding="utf-8").splitlines(),
+            [
+                "__label__record_create __label__reminder_create " + records[0]["text"],
+                "__label__record_create __label__todo_create " + records[1]["text"],
+                "__label__transaction_create __label__record_create " + records[2]["text"],
+            ],
+        )
+
     def test_accepts_null_or_absent_routing_label_without_dropping_intents(self):
         self.write_records([
             {

@@ -29,6 +29,7 @@ INTENT_ORDER = (
     "asset_account",
     "transaction_create",
     "transaction_list",
+    "record_create",
     "accounting",
     "reminder_create",
     "reminder_list",
